@@ -41,6 +41,34 @@
 
   const html = marked.parse(raw);
 
+  // Group each <h2> and everything up to the next <h2> into a <section>,
+  // so h2-based collapsible sections can be built on top of this structure.
+  // Content before the first <h2> is left untouched.
+  function wrapH2Sections(container) {
+    let section = null;
+    for (const node of Array.from(container.children)) {
+      if (node.tagName === "H2") {
+        section = document.createElement("section");
+        section.className = "md-h2-section";
+        container.insertBefore(section, node);
+        section.appendChild(node);
+      } else if (section) {
+        section.appendChild(node);
+      }
+    }
+  }
+
+  // Clicking an h2 toggles the "collapsed" class on its enclosing
+  // .md-h2-section, hiding everything in that section but the heading.
+  function makeH2SectionsCollapsible(container) {
+    for (const h2 of container.querySelectorAll(".md-h2-section > h2")) {
+      h2.classList.add("md-h2-toggle");
+      h2.addEventListener("click", () => {
+        h2.parentElement.classList.toggle("collapsed");
+      });
+    }
+  }
+
   // Pick a hljs theme matching the user's color scheme.
   const prefersDark = window.matchMedia &&
     window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -67,6 +95,8 @@
   const article = document.createElement("article");
   article.className = "markdown-body";
   article.innerHTML = html;
+  wrapH2Sections(article);
+  makeH2SectionsCollapsible(article);
   document.body.appendChild(article);
 
   // Make in-page anchor links work after the rebuild.

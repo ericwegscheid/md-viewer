@@ -58,14 +58,49 @@ body.md-viewer-body {
 }
 
 .markdown-body h1,
-.markdown-body h2,
+.markdown-body h2 {
+  margin: 48px 0 16px;
+}
+
 .markdown-body h3,
 .markdown-body h4,
 .markdown-body h5,
 .markdown-body h6 {
   margin: 24px 0 16px;
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4,
+.markdown-body h5,
+.markdown-body h6 {
   font-weight: 600;
   line-height: 1.25;
+}
+
+.markdown-body .md-h2-toggle {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5em;
+  cursor: pointer;
+  user-select: none;
+}
+
+.markdown-body .md-h2-toggle::after {
+  content: "\2212"; /* − */
+  flex: none;
+  color: var(--md-muted);
+  font-weight: 400;
+}
+
+.markdown-body .md-h2-section.collapsed .md-h2-toggle::after {
+  content: "+";
+}
+
+.markdown-body .md-h2-section.collapsed > :not(.md-h2-toggle) {
+  display: none;
 }
 
 .markdown-body h1 {
@@ -165,17 +200,11 @@ body.md-viewer-body {
   border: 1px solid var(--md-border);
 }
 
-.markdown-body table td:first-child,
-.markdown-body table td:nth-child(2),
-.markdown-body table td:nth-child(3) {
-  white-space: nowrap !important;
-}
-
 .markdown-body table th {
   font-weight: 600;
 }
 
-.markdown-body table tr:nth-child(2) {
+.markdown-body table thead tr:first-child {
   background: var(--md-table-alt);
 }
 
